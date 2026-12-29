@@ -21,6 +21,15 @@
 - [`bf.asm`](https://www.muppetlabs.com/~breadbox/software/tiny/bf.asm.txt)
 - [`b2fc.sed`](./compilers/bf2c.sed)
 
+You can fetch any of these compilers from `http://brainfuck.cadenf.com/compilers/FILE_NAME`.
+For Example:
+
+```sh
+curl -fLO https://brainfuck.cadenf.com/compilers/bf2c.sed
+```
+
+The domain + path links to the raw folder in the GitHub repository.
+
 ## Docs
 
 - [ASCII Table](./docs/ASCII_TABLE.md)
