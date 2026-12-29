@@ -1,4 +1,5 @@
 COMPILERS := compilers
+TOOLS     := tools
 SRC       := src
 OUT       := out
 TOOL_OUT  := bin
@@ -34,7 +35,7 @@ $(BF): $(COMPILERS)/bf.asm
 	chmod +x $@
 
 # Build the text encoder
-$(BFENC): bfenc.c
+$(BFENC): $(TOOLS)/bfenc.c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -Wall -Wextra -o $@ $<
 
