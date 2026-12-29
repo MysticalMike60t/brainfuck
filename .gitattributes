@@ -1,7 +1,7 @@
 # Third-Party Code
 [tpc]                                  -linguist-detectable
 
-compiler/*                             tpc
+compiler/**                            tpc
 
 # Just making sure shit works, but this most likely is not necessary at all. Lol :)
 *.asm                                  eol=lf text
