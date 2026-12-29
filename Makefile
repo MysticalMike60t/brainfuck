@@ -1,4 +1,4 @@
-COMPILERS := compiler
+COMPILERS := compilers
 SRC       := src
 BUILD_OUT := out/build
 BIN_OUT   := out/dist
