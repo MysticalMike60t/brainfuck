@@ -1,7 +1,8 @@
 COMPILERS := compilers
 SRC       := src
-BUILD_OUT := out/build
-BIN_OUT   := out/dist
+OUT       := out
+BUILD_OUT := $(OUT)/build
+BIN_OUT   := $(OUT)/dist
 
 CFLAGS ?= -O2
 
@@ -37,5 +38,5 @@ run: $(BIN_OUT)/$(PROG)
 $(BIN_OUT) $(BUILD_OUT):
 	mkdir -p $@
 
-clean:
-	rm -rf $(BIN_OUT) $(BUILD_OUT)
+clean: $(OUT)
+	rm -rf $(OUT)
