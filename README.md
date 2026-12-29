@@ -1,5 +1,12 @@
 # Brainf#ck
 
+## TOC
+
+- [Notes](#Notes)
+- [Online Resources](#Online-Resources)
+- [Compilers](#Compilers)
+- [Docs](#Docs)
+
 ## Notes
 
 - The current `Makefile` build config has worked for me so far, but I included other options in the `compiler/` folder if needed and/or wanted.
