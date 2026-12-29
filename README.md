@@ -1,15 +1,16 @@
-# Brainf#ck
+<div align="center"><h1>Brainf#ck</h1></div>
 
 ## TOC
 
 - [Notes](#Notes)
 - [Online Resources](#Online-Resources)
 - [Compilers](#Compilers)
+- [Tools](#Tools)
 - [Docs](#Docs)
 
 ## Notes
 
-- The current `Makefile` build config has worked for me so far, but I included other options in the `compiler/` folder if needed and/or wanted.
+- The current `Makefile` build config has worked for me so far, but I included other options in the `compilers/` folder if needed and/or wanted.
 
 ## Online Resources
 
@@ -29,6 +30,11 @@ curl -fLO https://brainfuck.cadenf.com/compilers/bf2c.sed
 ```
 
 The domain + path links to the raw folder in the GitHub repository.
+
+## Tools
+
+- [`bfenc.c`](./bfenc.c) - Text -> Brainfuck encoder.
+  - `./bin/bfenc` is generated when running `make`. Run binary with no args (`./bin/bfenc`) to show help.
 
 ## Docs
 

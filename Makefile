@@ -1,42 +1,58 @@
 COMPILERS := compilers
 SRC       := src
 OUT       := out
+TOOL_OUT  := bin
 BUILD_OUT := $(OUT)/build
 BIN_OUT   := $(OUT)/dist
 
 CFLAGS ?= -O2
 
-BF       := $(BIN_OUT)/bf
-SOURCES  := $(wildcard $(SRC)/*.bf)
+BF       := $(TOOL_OUT)/bf
+BFENC    := $(TOOL_OUT)/bfenc
+SOURCES  := $(shell find $(SRC) -type f -name '*.bf')
 C_FILES  := $(patsubst $(SRC)/%.bf,$(BUILD_OUT)/%.c,$(SOURCES))
 PROGRAMS := $(patsubst $(SRC)/%.bf,$(BIN_OUT)/%,$(SOURCES))
 
-# Which program "make run" executes
-PROG ?= prog
+# Which program "make run" executes, relative to src/ (e.g. PROG=tests/hello_world)
+PROG ?= main
 
-.PHONY: all run clean
+.PHONY: all tools programs bf bfenc run clean
 .DELETE_ON_ERROR:
 
-all: $(PROGRAMS)
+all: tools programs
+
+tools: $(BF) $(BFENC)
+programs: $(PROGRAMS)
+
+bf: $(BF)
+bfenc: $(BFENC)
 
 # Build the compiler
-$(BF): $(COMPILERS)/bf.asm | $(BIN_OUT)
+$(BF): $(COMPILERS)/bf.asm
+	@mkdir -p $(@D)
 	nasm -f bin -o $@ $<
 	chmod +x $@
 
-# Translate src/foo.bf to build/foo.c
-$(C_FILES): $(BUILD_OUT)/%.c: $(SRC)/%.bf $(COMPILERS)/bf2c.sed | $(BUILD_OUT)
-	sed -f $(COMPILERS)/bf2c.sed $< > $@
+# Build the text encoder
+$(BFENC): bfenc.c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -Wall -Wextra -o $@ $<
 
-# Compile build/foo.c to dist/foo
-$(PROGRAMS): $(BIN_OUT)/%: $(BUILD_OUT)/%.c | $(BIN_OUT)
+# Translate src/path/foo.bf to out/build/path/foo.c
+# Sources with no Brainfuck commands become a program that does nothing
+$(C_FILES): $(BUILD_OUT)/%.c: $(SRC)/%.bf $(COMPILERS)/bf2c.sed
+	@mkdir -p $(@D)
+	sed -f $(COMPILERS)/bf2c.sed $< > $@
+	@grep -q '[][<>+.,-]' $< || echo 'int main(void) { return 0; }' > $@
+
+# Compile out/build/path/foo.c to out/dist/path/foo
+$(PROGRAMS): $(BIN_OUT)/%: $(BUILD_OUT)/%.c
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $<
 
 run: $(BIN_OUT)/$(PROG)
 	./$<
 
-$(BIN_OUT) $(BUILD_OUT):
-	mkdir -p $@
-
-clean: $(OUT)
+clean:
 	rm -rf $(OUT)
+	rm -rf $(TOOL_OUT)
