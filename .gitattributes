@@ -1,10 +1,12 @@
 # Third-Party Code
-[tpc]                                  -linguist-detectable
-
-compiler/**                            tpc
+compilers/bf.asm                       linguist-vendored
+compilers/obfc.c                       linguist-vendored
 
 # Just making sure shit works, but this most likely is not necessary at all. Lol :)
-*.asm                                  eol=lf text
-*.sed                                  eol=lf text
-*.c                                    eol=lf text
-*.bf                                   eol=lf text
+*.bf                                   text eol=lf linguist-language=Brainfuck
+*.b                                    text eol=lf linguist-language=Brainfuck
+
+*.asm                                  text eol=lf
+*.sed                                  text eol=lf
+*.c                                    text eol=lf
+*.bf                                   text eol=lf
