@@ -1,6 +1,6 @@
 <div align="center"><h1>Brainf#ck</h1></div>
 
-## TOC
+## Table of Contents
 
 - [Requirements](#Requirements)
 - [Tools](#Tools)
