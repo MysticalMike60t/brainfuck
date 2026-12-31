@@ -16,3 +16,10 @@
 
 - [`bfenc.c`](./bfenc.c) - Text -> Brainfuck encoder.
   - `./bin/bfenc` is generated when running `make`. Run binary with no args (`./bin/bfenc`) to show help.
+
+## FAQ
+
+> Why is it doing nothing after I run the executable?
+
+It is most likely because the program requires input.
+Enter your input if you want to, and press `CTRL + D` to continue.
