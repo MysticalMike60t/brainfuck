@@ -4,6 +4,7 @@
 
 - [Requirements](#Requirements)
 - [Tools](#Tools)
+- [FAQ](#FAQ)
 - [Docs](#Docs)
   - [ASCII Table](./docs/ascii_table.md)
   - [External Sources](./docs/external_sources.md)
