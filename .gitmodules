@@ -1,0 +1,3 @@
+[submodule "tools/yabfc"]
+	path = tools/yabfc
+	url = https://github.com/julianneswinoga/yabfc.git
