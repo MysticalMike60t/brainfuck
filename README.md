@@ -3,24 +3,33 @@
 ## Table of Contents
 
 - [Requirements](#Requirements)
-- [Tools](#Tools)
+- [Additional Tools](#Additional-Tools)
 - [FAQ](#FAQ)
-- [Docs](#Docs)
-  - [ASCII Table](./docs/ascii_table.md)
-  - [External Sources](./docs/external_sources.md)
 
 ## Requirements
 
-- [elfkickers](https://www.muppetlabs.com/~breadbox/software/elfkickers.html)
+- Compilers (only 1 of them is needed).
+  - [yabfc](./tools/yabfc/README.md) (Recommended)
+    - [Valgrind][[valgrind]][^yabfc-valgrind] (Optional)
+  - [elfkickers][elfkickers]
 
-## Tools
+## Additional Tools
 
 - [`bfenc.c`](./bfenc.c) - Text -> Brainfuck encoder.
   - `./bin/bfenc` is generated when running `make`. Run binary with no args (`./bin/bfenc`) to show help.
 
 ## FAQ
 
-> Why is it doing nothing after I run the executable?
+> Why is it doing nothing after I run a compiled executable?
 
 It is most likely because the program requires input.
 Enter your input if you want to, and press `CTRL + D` to continue.
+
+---
+
+Read the [docs](./docs/docs.md) for more information.
+
+[valgrind]: https://valgrind.org/
+[elfkickers]: https://www.muppetlabs.com/~breadbox/software/elfkickers.html
+
+[^yabfc-valgrind]: ./tools/yabfc/README.md#Testing
