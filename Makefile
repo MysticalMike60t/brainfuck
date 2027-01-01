@@ -6,6 +6,7 @@ BIN_OUT  := $(OUT)/dist
 
 CFLAGS ?= -O2
 EBFC   ?= ebfc
+YABFC  ?= yabfc
 
 BFENC    := $(TOOL_OUT)/bfenc
 SOURCES  := $(shell find $(SRC) -type f -name '*.b')
@@ -32,7 +33,8 @@ $(BFENC): $(TOOLS)/bfenc.c
 # Compile src/path/foo.b to out/dist/path/foo
 $(PROGRAMS): $(BIN_OUT)/%: $(SRC)/%.b
 	@mkdir -p $(@D)
-	$(EBFC) -x -o $@ $<
+	[ -n "$$(which $(EBFC))" ] && $(EBFC) -x -o $@ $<
+	#[ -n "$$(which $(YABFC))" ] && $(YABFC) -o $@ $<
 
 run: $(BIN_OUT)/$(PROG)
 	./$<
