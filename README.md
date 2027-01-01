@@ -9,7 +9,7 @@
 ## Requirements
 
 - Compilers (only 1 of them is needed).
-  - [yabfc](./tools/yabfc/README.md) (Recommended)
+  - [yabfc][yabfc] (Recommended)
     - [Valgrind][valgrind][^yabfc-valgrind] (Optional)
   - [elfkickers][elfkickers]
 
@@ -29,7 +29,9 @@ Enter your input if you want to, and press `CTRL + D` to continue.
 
 Read the [docs](./docs/docs.md) for more information.
 
+[yabfc]: https://github.com/julianneswinoga/yabfc
+[yabfc-readme]: https://github.com/julianneswinoga/yabfc/blob/master/README.md
 [valgrind]: https://valgrind.org/
 [elfkickers]: https://www.muppetlabs.com/~breadbox/software/elfkickers.html
 
-[^yabfc-valgrind]: Stated in the [yabfc README](./brainfuck/tools/yabfc/README.md) file under the _Testing_ section.
+[^yabfc-valgrind]: Stated in the [yabfc README][yabfc-readme] file under the _Testing_ section.
