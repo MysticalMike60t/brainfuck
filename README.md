@@ -1,33 +1,52 @@
-<div align="center"><h1>Brainf#ck</h1></div>
+<div align="center">
 
-## Table of Contents
+# Brainf#ck
 
-- [Requirements](#Requirements)
-- [Additional Tools](#Additional-Tools)
-- [FAQ](#FAQ)
+[Requirements](#requirements) • [Additional Tools](#additional-tools) • [FAQ](#faq) • [Docs](./docs/docs.md)
 
-## Requirements
-
-- Compilers (only 1 of them is needed).
-  - [yabfc][yabfc] (Recommended)
-    - [Valgrind][valgrind][^yabfc-valgrind] (Optional)
-  - [elfkickers][elfkickers]
-
-## Additional Tools
-
-- [`bfenc.c`](./bfenc.c) - Text -> Brainfuck encoder.
-  - `./bin/bfenc` is generated when running `make`. Run binary with no args (`./bin/bfenc`) to show help.
-
-## FAQ
-
-> Why is it doing nothing after I run a compiled executable?
-
-It is most likely because the program requires input.
-Enter your input if you want to, and press `CTRL + D` to continue.
+</div>
 
 ---
 
+## Requirements
+
+You only need **one** of these compilers:
+
+| Compiler                 | Recommended | Optional Extras                       |
+| :----------------------- | :---------: | :------------------------------------ |
+| [yabfc][yabfc]           |     ✅      | [Valgrind][valgrind][^yabfc-valgrind] |
+| [elfkickers][elfkickers] |             |                                       |
+
+## Additional Tools
+
+| Tool                   | Binary        | Description               |
+| :--------------------- | :------------ | :------------------------ |
+| [`bfenc.c`](./bfenc.c) | `./bin/bfenc` | Text → Brainfuck encoder. |
+
+Build it, then run it with no arguments to show the help:
+
+```sh
+make
+./bin/bfenc
+```
+
+## FAQ
+
+<details>
+<summary><b>Why is it doing nothing after I run a compiled executable?</b></summary>
+<br>
+
+It is most likely because the program requires input. Enter your input if you want to, then press <kbd>Ctrl</kbd> + <kbd>D</kbd> to continue.
+
+</details>
+
+---
+
+<div align="center">
+
 Read the [docs](./docs/docs.md) for more information.
+
+</div>
 
 [yabfc]: https://github.com/julianneswinoga/yabfc
 [yabfc-readme]: https://github.com/julianneswinoga/yabfc/blob/master/README.md
