@@ -10,7 +10,7 @@
 
 - Compilers (only 1 of them is needed).
   - [yabfc](./tools/yabfc/README.md) (Recommended)
-    - [Valgrind][[valgrind]][^yabfc-valgrind] (Optional)
+    - [Valgrind][valgrind][^yabfc-valgrind] (Optional)
   - [elfkickers][elfkickers]
 
 ## Additional Tools
