@@ -10,12 +10,32 @@
 
 ## Requirements
 
+### Compiler
+
 You only need **one** of these compilers:
 
-| Compiler                 | Recommended | Optional Extras                       |
-| :----------------------- | :---------: | :------------------------------------ |
-| [yabfc][yabfc]           |     ✅      | [Valgrind][valgrind][^yabfc-valgrind] |
-| [elfkickers][elfkickers] |             |                                       |
+| Compiler                                                                                    | Recommended | Optional Extras                       |
+| :------------------------------------------------------------------------------------------ | :---------: | :------------------------------------ |
+| [yabfc][yabfc] (see [setup instructions](#Setup-yabfc) below)                               |     ✅      | [Valgrind][valgrind][^yabfc-valgrind] |
+| [elfkickers][elfkickers] (required if you want to builds to additionally output C versions) |             |                                       |
+
+#### Setup yabfc
+
+```sh
+cd ./tools/yabfc
+make && sudo make install
+cd -
+```
+
+## Builds
+
+Make sure you have a [compiler] installed.
+
+### elfkickers
+
+```
+make
+```
 
 ## Additional Tools
 
