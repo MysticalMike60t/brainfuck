@@ -32,4 +32,4 @@ Read the [docs](./docs/docs.md) for more information.
 [valgrind]: https://valgrind.org/
 [elfkickers]: https://www.muppetlabs.com/~breadbox/software/elfkickers.html
 
-[^yabfc-valgrind]: Visit the [yabfc README](./tools/yabfc/README.md#Testing) file.
+[^yabfc-valgrind]: Stated in the [yabfc README](./tools/yabfc/README.md) file under the _Testing_ section.
